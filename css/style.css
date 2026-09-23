@@ -15,6 +15,7 @@ html { min-width: 320px; }
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
   color: var(--ink);
   background:
     linear-gradient(rgba(103, 73, 84, .035) 1px, transparent 1px),
@@ -26,7 +27,7 @@ body {
 }
 
 button, img { -webkit-tap-highlight-color: transparent; }
-button { font: inherit; }
+button { font: inherit; touch-action: manipulation; }
 
 .ambient {
   position: fixed;
@@ -46,7 +47,11 @@ button { font: inherit; }
   background: radial-gradient(circle, rgba(218, 188, 167, .42), transparent 68%);
 }
 
-.app-shell { width: min(100% - 32px, 760px); margin: 0 auto; padding: 52px 0 28px; }
+.app-shell {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: calc(52px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
+}
 .hero { text-align: center; }
 
 .brand {
@@ -83,7 +88,7 @@ h1 em::after {
 .draw-card {
   margin-top: 42px; border: 1px solid rgba(255, 255, 255, .85); border-radius: 32px;
   background: rgba(255, 250, 247, .76); box-shadow: var(--shadow);
-  backdrop-filter: blur(18px); overflow: hidden;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); overflow: hidden;
 }
 
 .card-toolbar {
@@ -194,7 +199,8 @@ h2 { margin: 0; font-size: 18px; }
 .status-chip {
   position: absolute; z-index: 4; bottom: 24px; padding: 9px 14px;
   color: #4d3942; background: rgba(255, 250, 247, .86);
-  box-shadow: 0 6px 20px rgba(45, 29, 36, .1); backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(45, 29, 36, .1);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .status-icon { width: 7px; height: 7px; border-radius: 50%; background: #b099a2; }
 .status-chip.is-ready .status-icon { background: #67906d; box-shadow: 0 0 0 4px rgba(103,144,109,.12); }
@@ -210,7 +216,6 @@ h2 { margin: 0; font-size: 18px; }
   font-size: 15px; font-weight: 700; letter-spacing: .04em; cursor: pointer;
   transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
 }
-.draw-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(126, 44, 80, .3), inset 0 1px rgba(255,255,255,.28); }
 .draw-button:active:not(:disabled) { transform: translateY(1px) scale(.99); }
 .draw-button:focus-visible { outline: 3px solid rgba(157,63,104,.25); outline-offset: 4px; }
 .draw-button:disabled { opacity: .45; cursor: not-allowed; }
@@ -220,6 +225,13 @@ h2 { margin: 0; font-size: 18px; }
 .shutter-icon i { width: 8px; height: 8px; border: 1.5px solid currentColor; border-radius: 50%; }
 footer { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; color: #9b8990; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
 footer span { width: 3px; height: 3px; border-radius: 50%; background: var(--blush); }
+
+@media (hover: hover) and (pointer: fine) {
+  .draw-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(126, 44, 80, .3), inset 0 1px rgba(255,255,255,.28);
+  }
+}
 
 @keyframes cameraShake {
   0%,100% { transform: rotate(-1.7deg) translate(0); }
@@ -235,6 +247,91 @@ footer span { width: 3px; height: 3px; border-radius: 50%; background: var(--blu
 @keyframes flash { 0% { background: transparent; } 18% { background: #fff; } 100% { background: transparent; } }
 @keyframes blink { 50% { opacity: .25; transform: scale(.7); } }
 @keyframes burst { to { opacity: 0; transform: translate(var(--x), var(--y)) scale(.2); } }
+
+/* iPad portrait: larger photo, type and touch targets. */
+@media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
+  .app-shell {
+    width: min(100% - 56px, 900px);
+    padding-top: calc(42px + env(safe-area-inset-top));
+  }
+
+  .brand { font-size: 12px; }
+  .eyebrow { margin: 20px 0 8px; font-size: 10px; }
+  h1 { font-size: clamp(40px, 5.4vw, 50px); line-height: 1.25; }
+  h1 br { display: none; }
+  .lead { max-width: 520px; margin-top: 12px; font-size: 14px; }
+  .draw-card { margin-top: 24px; border-radius: 36px; }
+  .card-toolbar { padding: 20px 30px; }
+  .toolbar-label { font-size: 10px; }
+  h2 { font-size: 21px; }
+  .count-pill { padding: 10px 15px; font-size: 13px; }
+
+  .stage { min-height: 620px; padding: 28px 30px 62px; }
+  .polaroid { width: min(68%, 370px); padding: 15px 15px 21px; }
+  .film-caption { min-height: 76px; padding: 18px 8px 0; }
+  .result-kicker { font-size: 9px; }
+  .result-title { font-size: 16px; }
+  .film-number { font-size: 10px; }
+  .status-chip { bottom: 25px; padding: 11px 17px; font-size: 13px; }
+
+  .actions { padding: 24px 32px 28px; }
+  .draw-button { width: min(100%, 430px); min-height: 66px; font-size: 17px; }
+  .shutter-icon { width: 28px; height: 21px; }
+}
+
+/* iPad landscape: keep the draw area and controls visible side by side. */
+@media (min-width: 900px) and (max-width: 1400px) and (orientation: landscape) {
+  .app-shell {
+    width: min(100% - 48px, 1120px);
+    padding-top: calc(22px + env(safe-area-inset-top));
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .brand { font-size: 11px; }
+  .eyebrow { margin: 14px 0 5px; font-size: 9px; }
+  h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.2; }
+  h1 br { display: none; }
+  .lead { max-width: none; margin-top: 8px; font-size: 12px; line-height: 1.6; }
+
+  .draw-card {
+    display: grid;
+    grid-template-columns: minmax(540px, 1.65fr) minmax(300px, .85fr);
+    grid-template-rows: auto 1fr;
+    margin-top: 18px;
+    border-radius: 30px;
+  }
+
+  .card-toolbar {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 24px 26px;
+    border-left: 1px solid var(--line);
+  }
+
+  .stage {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    min-height: 560px;
+    padding: 28px 24px 62px;
+  }
+
+  .polaroid { width: min(76%, 360px); padding: 13px 13px 19px; }
+  .film-caption { min-height: 68px; padding-top: 15px; }
+  .status-chip { bottom: 20px; }
+
+  .actions {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    padding: 36px 28px;
+    border-left: 1px solid var(--line);
+  }
+
+  .draw-button { width: 100%; min-height: 68px; font-size: 16px; }
+  footer { margin-top: 12px; }
+}
 
 @media (max-width: 600px) {
   .app-shell { width: min(100% - 20px, 760px); padding-top: 30px; }
